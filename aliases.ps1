@@ -1,0 +1,29 @@
+function aliases:test {
+  echo "Working"
+}
+
+function git:undo {
+  git reset --soft HEAD~1
+}
+
+function git:checkout {
+  param (
+    [Parameter(Mandatory)]
+    [string]$Branch
+  )
+
+  git checkout $Branch 1>$null
+  git fetch 1>$null
+  git status
+  git pull 1>$null
+}
+
+function git:merge {
+  param (
+    [Parameter(Mandatory)]
+    [string]$Branch
+  )
+
+  git fetch origin ${Branch}:${Branch}
+  git merge $Branch --no-edit
+}
