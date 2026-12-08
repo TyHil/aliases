@@ -12,7 +12,7 @@ jobs:
     outputs:
       commands: ${{ steps.list.outputs.commands }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: list
         name: List Bash commands
         shell: bash
@@ -31,7 +31,7 @@ jobs:
     outputs:
       commands: ${{ steps.list.outputs.commands }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: list
         name: List PowerShell commands
         shell: pwsh
