@@ -2,6 +2,12 @@ aliases:test() {
   echo "Working"
 }
 
+aliases:update() {
+  local repo_dir
+  repo_dir="$(dirname "${BASH_SOURCE[0]}")"
+  git -C "$repo_dir" fetch origin main && git -C "$repo_dir" pull
+}
+
 git:undo() {
   git reset --soft HEAD~1
 }

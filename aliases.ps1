@@ -2,6 +2,10 @@ function aliases:test {
   echo "Working"
 }
 
+function aliases:update {
+  git -C "$PSScriptRoot" fetch origin main && git -C "$PSScriptRoot" pull
+}
+
 function git:undo {
   git reset --soft HEAD~1
 }
