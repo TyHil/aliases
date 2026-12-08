@@ -12,10 +12,7 @@ function git:checkout {
     [string]$Branch
   )
 
-  git checkout $Branch 1>$null
-  git fetch 1>$null
-  git status
-  git pull 1>$null
+  git checkout $Branch 1>$null && git fetch 1>$null && git status && git pull 1>$null
 }
 
 function git:merge {
@@ -24,6 +21,9 @@ function git:merge {
     [string]$Branch
   )
 
-  git fetch origin ${Branch}:${Branch}
-  git merge $Branch --no-edit
+  git fetch origin ${Branch}:${Branch} && git merge $Branch --no-edit
+}
+
+function docker:update {
+  docker compose pull && docker compose up -d
 }

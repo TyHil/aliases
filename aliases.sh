@@ -13,10 +13,7 @@ git:checkout() {
     return 1
   fi
 
-  git checkout "$branch" >/dev/null
-  git fetch >/dev/null
-  git status
-  git pull >/dev/null
+  git checkout "$branch" >/dev/null && git fetch >/dev/null && git status && git pull >/dev/null
 }
 
 git:merge() {
@@ -26,6 +23,7 @@ git:merge() {
     return 1
   fi
 
-  git fetch origin "${branch}:${branch}"
-  git merge "$branch" --no-edit
+  git fetch origin "${branch}:${branch}" && git merge "$branch" --no-edit
 }
+
+alias docker:update="docker compose pull && docker compose up -d"
