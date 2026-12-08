@@ -65,10 +65,6 @@ jobs:
           windows_sorted="$(jq -c 'sort' <<< "$WINDOWS_COMMANDS")"
           if [[ "$linux_sorted" != "$windows_sorted" ]]; then
             echo "Command names differ between aliases.sh and aliases.ps1."
-            echo 'Linux command names (JSON-escaped):'
-            jq -r 'sort[] | @json' <<< "$LINUX_COMMANDS"
-            echo 'Windows command names (JSON-escaped):'
-            jq -r 'sort[] | @json' <<< "$WINDOWS_COMMANDS"
             echo 'Differences:'
             diff -u \
               <(jq -r 'sort[] | @json' <<< "$LINUX_COMMANDS") \
