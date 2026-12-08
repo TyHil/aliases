@@ -61,10 +61,18 @@ jobs:
           LINUX_COMMANDS: ${{ needs.linux.outputs.commands }}
           WINDOWS_COMMANDS: ${{ needs.windows.outputs.commands }}
         run: |
-          if ! jq -e --argjson linux "$LINUX_COMMANDS" --argjson windows "$WINDOWS_COMMANDS" '($linux | sort) == ($windows | sort)' >/dev/null; then
+          linux_sorted="$(jq -c 'sort' <<< "$LINUX_COMMANDS")"
+          windows_sorted="$(jq -c 'sort' <<< "$WINDOWS_COMMANDS")"
+          if [[ "$linux_sorted" != "$windows_sorted" ]]; then
             echo "Command names differ between aliases.sh and aliases.ps1."
-            echo "Linux:   $(jq -r 'join(", ")' <<< "$LINUX_COMMANDS")"
-            echo "Windows: $(jq -r 'join(", ")' <<< "$WINDOWS_COMMANDS")"
+            echo 'Linux command names (JSON-escaped):'
+            jq -r 'sort[] | @json' <<< "$LINUX_COMMANDS"
+            echo 'Windows command names (JSON-escaped):'
+            jq -r 'sort[] | @json' <<< "$WINDOWS_COMMANDS"
+            echo 'Differences:'
+            diff -u \
+              <(jq -r 'sort[] | @json' <<< "$LINUX_COMMANDS") \
+              <(jq -r 'sort[] | @json' <<< "$WINDOWS_COMMANDS") || true
             exit 1
           fi
-          echo "Command names match: $(jq -r 'join(", ")' <<< "$LINUX_COMMANDS")"
+          echo "Command names match: $(jq -r 'sort | join(", ")' <<< "$LINUX_COMMANDS")"
