@@ -26,4 +26,4 @@ Personal terminal aliases for development.
 
 1. Add `source ~/aliases/aliases.sh` to your `~/.zshrc`, `~/.bashrc`, or `~/.bash_aliases` file.
 
-1. Run `source` to load its commands and `aliases:test` to test it's working.
+1. Run `source ~/.zshrc` or `source ~/.bashrc` to load its commands and `aliases:test` to test it's working.
