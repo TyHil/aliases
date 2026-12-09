@@ -3,8 +3,13 @@ aliases:test() {
 }
 
 aliases:update() {
-  local repo_dir
-  repo_dir="$(dirname "${BASH_SOURCE[0]}")"
+  local repo_dir source_file
+  if [ -n "${ZSH_VERSION-}" ]; then
+    eval 'source_file=${(%):-%x}'
+  else
+    source_file=${BASH_SOURCE[0]}
+  fi
+  repo_dir="$(dirname "$source_file")"
 
   if [ "$(git -C "$repo_dir" branch --show-current)" != "main" ]; then
     echo "Not on main branch" >&2
