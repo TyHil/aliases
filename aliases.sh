@@ -11,7 +11,7 @@ aliases:update() {
     return 1
   fi
 
-  git -C "$repo_dir" fetch origin main && git -C "$repo_dir" pull
+  git -C "$repo_dir" pull origin main
 }
 
 git:undo() {
