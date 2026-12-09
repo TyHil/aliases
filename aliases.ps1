@@ -3,6 +3,10 @@ function aliases:test {
 }
 
 function aliases:update {
+  if ((git -C "$PSScriptRoot" branch --show-current) -ne "main") {
+    throw "Not on main branch"
+  }
+
   git -C "$PSScriptRoot" fetch origin main && git -C "$PSScriptRoot" pull
 }
 

@@ -5,6 +5,12 @@ aliases:test() {
 aliases:update() {
   local repo_dir
   repo_dir="$(dirname "${BASH_SOURCE[0]}")"
+
+  if [ "$(git -C "$repo_dir" branch --show-current)" != "main" ]; then
+    echo "Not on main branch" >&2
+    return 1
+  fi
+
   git -C "$repo_dir" fetch origin main && git -C "$repo_dir" pull
 }
 
