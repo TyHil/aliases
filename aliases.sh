@@ -19,6 +19,10 @@ aliases:update() {
   git -C "$repo_dir" pull origin main
 }
 
+git:zdiff3() {
+  git config --global merge.conflictStyle zdiff3
+}
+
 git:undo() {
   git reset --soft HEAD~1
 }

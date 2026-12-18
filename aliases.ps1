@@ -10,6 +10,10 @@ function aliases:update {
   git -C "$PSScriptRoot" fetch origin main && git -C "$PSScriptRoot" pull
 }
 
+function git:zdiff3 {
+  git config --global merge.conflictStyle zdiff3
+}
+
 function git:undo {
   git reset --soft HEAD~1
 }
